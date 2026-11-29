@@ -2517,7 +2517,7 @@ export async function sendCompletionConfirmation(data: CompletionEmailData) {
               <p style="margin:0 0 6px;font-size:15px;font-weight:700;color:#1e3a8a;">⭐ Zufrieden? Bewerte uns bei Google – 10% Gutschein</p>
               <p style="margin:0 0 16px;font-size:13px;color:#1e40af;line-height:1.6;">
                 Wenn dir die Miete gefallen hat, freuen wir uns riesig über eine kurze <strong>Google-Bewertung</strong>.
-                Als Dankeschön schalten wir dir sofort einen <strong>10%-Rabattgutschein</strong> (90 Tage gültig, ab 50&nbsp;€) frei.
+                Als Dankeschön schalten wir dir sofort einen <strong>10%-Rabattgutschein</strong> frei.
               </p>
               <a href="${data.reviewUrl}" style="display:inline-block;padding:12px 24px;background:#3b82f6;color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">
                 Bei Google bewerten &amp; Gutschein sichern

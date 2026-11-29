@@ -7485,6 +7485,13 @@ Jede Buchungsbestätigung enthält automatisch als PDF-Anhang:
 - **ISR:** Cache wird beim Publish über `revalidateTag` invalidiert → neue Version sofort sichtbar ohne Redeploy
 - **Fallback:** Bestehende hardcoded JSX-Seiten greifen wenn DB nicht erreichbar
 
+### Gutschein-Bedingungen nicht mehr in E-Mails (Stand 2026-11-29)
+In allen Kunden-Mails mit Gutschein (Bewertungs-Bitte, Bewertungs-Gutschein,
+Abschluss-Mail, UGC-Freigabe/-Feature) stehen Gültigkeit und Mindestbestellwert
+nicht mehr im Text — nur noch Code + Rabatt. Die Bedingungen selbst gelten
+unverändert weiter (Coupon-Felder `valid_until`/`min_order_value`) und werden
+beim Einlösen geprüft.
+
 ### Feedback → Gutschein-System (Smart-Filter Google-Reviews, Stand 2026-05-25)
 Nach abgeschlossener Buchung (3 Tage nach `rental_to`, Status `completed`) bekommt
 der Kunde die `review_request`-Mail (Cron `/api/cron/reminder-emails`). Ziel:

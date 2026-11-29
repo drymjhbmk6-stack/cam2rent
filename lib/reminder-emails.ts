@@ -245,7 +245,6 @@ export async function sendReviewRequest(data: ReminderEmailData): Promise<string
       <tr><td style="padding:18px 20px;text-align:center;">
         <p style="margin:0 0 4px;font-size:13px;font-weight:600;color:#92400e;text-transform:uppercase;letter-spacing:0.8px;">Als Dankeschön</p>
         <p style="margin:0;font-size:18px;font-weight:700;color:#78350f;">10 % Rabatt-Gutschein</p>
-        <p style="margin:6px 0 0;font-size:12px;color:#a16207;">Wird sofort nach dem Klick freigeschaltet · 90 Tage gültig · ab 50 €</p>
       </td></tr>
     </table>
     ${ctaButton(reviewUrl, 'Bei Google bewerten & Gutschein sichern')}

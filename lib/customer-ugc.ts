@@ -212,7 +212,7 @@ export async function sendUgcApprovedEmail(params: {
       <tr><td style="padding:24px;text-align:center;">
         <p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#92400e;text-transform:uppercase;letter-spacing:0.8px;">Dein Gutschein-Code</p>
         <p style="margin:0 0 8px;font-family:monospace;font-size:24px;font-weight:700;color:#78350f;letter-spacing:1px;">${h(params.code)}</p>
-        <p style="margin:0;font-size:12px;color:#a16207;">${params.discountPercent}% Rabatt · gültig ${params.validityDays} Tage · ab ${params.minOrderValue} €</p>
+        <p style="margin:0;font-size:12px;color:#a16207;">${params.discountPercent}% Rabatt</p>
       </td></tr>
     </table>
     <p style="margin:0 0 16px;font-size:14px;color:#6b7280;line-height:1.5;">
@@ -262,7 +262,7 @@ export async function sendUgcFeaturedEmail(params: {
       <tr><td style="padding:24px;text-align:center;">
         <p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#6b21a8;text-transform:uppercase;letter-spacing:0.8px;">Dein Feature-Bonus</p>
         <p style="margin:0 0 8px;font-family:monospace;font-size:24px;font-weight:700;color:#581c87;letter-spacing:1px;">${h(params.code)}</p>
-        <p style="margin:0;font-size:12px;color:#7c3aed;">${params.discountPercent}% Rabatt · gültig ${params.validityDays} Tage · ab ${params.minOrderValue} €</p>
+        <p style="margin:0;font-size:12px;color:#7c3aed;">${params.discountPercent}% Rabatt</p>
       </td></tr>
     </table>
     <table width="100%" cellpadding="0" cellspacing="0" style="margin:16px 0 8px;">

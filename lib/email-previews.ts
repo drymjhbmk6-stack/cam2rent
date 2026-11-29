@@ -372,8 +372,6 @@ function previewReviewRewardCoupon(): { subject: string; html: string } {
   const name = 'Max Mustermann';
   const baseUrl = BUSINESS.url;
   const REWARD_DISCOUNT = 10;
-  const REWARD_VALIDITY_DAYS = 90;
-  const REWARD_MIN_ORDER = 50;
   return {
     subject: `Dein ${REWARD_DISCOUNT}% Gutschein als Dankeschön`,
     html: `<!DOCTYPE html><html><head><meta charset="utf-8"></head>
@@ -395,7 +393,7 @@ function previewReviewRewardCoupon(): { subject: string; html: string } {
             <tr><td style="padding:24px;text-align:center;">
               <p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#92400e;text-transform:uppercase;letter-spacing:0.8px;">Dein Gutschein-Code</p>
               <p style="margin:0 0 8px;font-family:monospace;font-size:24px;font-weight:700;color:#78350f;letter-spacing:1px;">${escapeHtml(code)}</p>
-              <p style="margin:0;font-size:12px;color:#a16207;">${REWARD_DISCOUNT}% Rabatt · gültig ${REWARD_VALIDITY_DAYS} Tage · ab ${REWARD_MIN_ORDER} €</p>
+              <p style="margin:0;font-size:12px;color:#a16207;">${REWARD_DISCOUNT}% Rabatt</p>
             </td></tr>
           </table>
           <table width="100%" cellpadding="0" cellspacing="0" style="margin:16px 0 8px;">
