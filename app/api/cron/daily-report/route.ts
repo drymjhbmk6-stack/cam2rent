@@ -29,6 +29,24 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
+  // Stand 2026-12-22: abschaltbar, standardmaessig AUS. Der Bericht geht nur
+  // raus, wenn admin_settings.daily_report_config.enabled === true ist
+  // (Schalter unter /admin/einstellungen → Berichte).
+  try {
+    const { data: cfgRow } = await createServiceClient()
+      .from('admin_settings')
+      .select('value')
+      .eq('key', 'daily_report_config')
+      .maybeSingle();
+    const raw = cfgRow?.value;
+    const cfg = raw ? (typeof raw === 'string' ? JSON.parse(raw) : raw) : {};
+    if (cfg?.enabled !== true) {
+      return NextResponse.json({ ok: true, skipped: 'disabled via admin_settings' });
+    }
+  } catch {
+    return NextResponse.json({ ok: true, skipped: 'config_unreadable' });
+  }
+
   // Sweep 9: Cron-Lock — vorher konnte ein Doppel-Trigger zwei Tagesreport-
   // Mails an kontakt@cam2rent.de schicken (z.B. Coolify-Restart).
   const lock = await acquireCronLock('daily-report');

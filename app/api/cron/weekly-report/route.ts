@@ -13,7 +13,8 @@ import { acquireCronLock, releaseCronLock } from '@/lib/cron-lock';
  *
  * Admin kann das Feature an-/ausschalten + Empfänger anpassen unter
  * admin_settings.weekly_report_config = { enabled: true, email: "kontakt@..." }
- * (Default: aktiviert, Empfänger = ADMIN_EMAIL env / BUSINESS.emailKontakt).
+ * (Default: AUS — der Bericht geht nur raus, wenn enabled === true gespeichert ist.
+ *  Empfänger = ADMIN_EMAIL env / BUSINESS.emailKontakt).
  */
 
 interface WeeklyReportConfig {
@@ -54,7 +55,8 @@ export async function GET(req: NextRequest) {
 async function runWeeklyReport() {
   const config = await loadConfig();
 
-  if (config.enabled === false) {
+  // Stand 2026-12-22: standardmaessig AUS, nur bei ausdruecklich enabled=true.
+  if (config.enabled !== true) {
     return NextResponse.json({ ok: true, skipped: 'disabled via admin_settings' });
   }
 

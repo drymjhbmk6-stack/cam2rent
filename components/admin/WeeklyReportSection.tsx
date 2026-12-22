@@ -8,10 +8,14 @@ import { useEffect, useState } from 'react';
  * Speichert in admin_settings.weekly_report_config:
  *   { enabled: boolean, email: string }
  *
- * Default bei leerem Setting: aktiviert, Empfänger = ADMIN_EMAIL / BUSINESS.emailKontakt
+ * Zusätzlich admin_settings.daily_report_config = { enabled: boolean } für den
+ * Tagesbericht (20:00 Uhr).
+ *
+ * Default bei leerem Setting: beide AUS (Stand 2026-12-22).
  */
 export default function WeeklyReportSection() {
-  const [enabled, setEnabled] = useState(true);
+  const [enabled, setEnabled] = useState(false);
+  const [dailyEnabled, setDailyEnabled] = useState(false);
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -31,6 +35,16 @@ export default function WeeklyReportSection() {
         }
       } catch {
         // Keine Config gespeichert → Default
+      }
+      try {
+        const res = await fetch('/api/admin/settings?key=daily_report_config');
+        const data = await res.json();
+        if (data?.value) {
+          const cfg = typeof data.value === 'string' ? JSON.parse(data.value) : data.value;
+          if (typeof cfg.enabled === 'boolean') setDailyEnabled(cfg.enabled);
+        }
+      } catch {
+        // Default: aus
       } finally {
         setLoading(false);
       }
@@ -52,6 +66,15 @@ export default function WeeklyReportSection() {
       });
       if (!res.ok) {
         const d = await res.json();
+        throw new Error(d.error ?? 'Speichern fehlgeschlagen');
+      }
+      const res2 = await fetch('/api/admin/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: 'daily_report_config', value: { enabled: dailyEnabled } }),
+      });
+      if (!res2.ok) {
+        const d = await res2.json();
         throw new Error(d.error ?? 'Speichern fehlgeschlagen');
       }
       setMessage('Einstellungen gespeichert.');
@@ -96,13 +119,24 @@ export default function WeeklyReportSection() {
         <svg className="w-5 h-5 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2a4 4 0 014-4h6M3 7h12a2 2 0 012 2v8a2 2 0 01-2 2H3V7z" />
         </svg>
-        Wöchentlicher Bericht
+        Automatische Berichte
       </h2>
       <p className="text-sm font-body text-brand-muted dark:text-gray-400 mb-4">
         Jeden <strong>Sonntag um 18:30 Uhr</strong> bekommst du automatisch eine Zusammenfassung der Woche per E-Mail inkl. PDF-Anhang (Umsatz, Buchungen, Kunden, Schäden, Content, Warnungen). Der Crontab-Eintrag auf dem Server muss dazu gesetzt sein — siehe CLAUDE.md.
       </p>
 
-      <div className="flex items-center gap-3 mb-4">
+      <div className="flex flex-col gap-2 mb-4">
+        <label className="flex items-center gap-2 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={dailyEnabled}
+            onChange={(e) => setDailyEnabled(e.target.checked)}
+            className="w-4 h-4 accent-cyan-500"
+          />
+          <span className="text-sm font-heading font-semibold text-brand-black dark:text-white">
+            Tagesbericht aktiv (jeden Abend 20 Uhr)
+          </span>
+        </label>
         <label className="flex items-center gap-2 cursor-pointer">
           <input
             type="checkbox"
@@ -111,7 +145,7 @@ export default function WeeklyReportSection() {
             className="w-4 h-4 accent-cyan-500"
           />
           <span className="text-sm font-heading font-semibold text-brand-black dark:text-white">
-            Wochenbericht aktiv
+            Wochenbericht aktiv (sonntags 18:30 Uhr)
           </span>
         </label>
       </div>

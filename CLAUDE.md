@@ -7591,6 +7591,15 @@ Katalog aller automatisch versendeten E-Mails mit Inline-Vorschau und optionaler
 - **UI:** Karten-Liste mit Inline-Vorschau im Modal (iframe) + Button „Neuer Tab" für Fullscreen-Preview. Bearbeiten-Button öffnet Edit-Modal mit Betreff-Input + Einleitungstext-Textarea + Live-Vorschau (iframe gegen Preview-API, manuell aktualisierbar) + „Auf Standard zurücksetzen"-Button. Karten mit aktiver Anpassung bekommen amber-Border + „✏ angepasst"-Badge, im Header zeigt sich die Gesamtzahl angepasster Vorlagen.
 - **Audit-Log:** `email_template.update` + `email_template.reset` in `ACTION_LABELS`, Entity `email_template` in `ENTITY_LABELS`.
 
+### Tages- und Wochenbericht standardmäßig AUS (Stand 2026-12-22)
+Beide automatischen Berichte gehen nur noch raus, wenn sie ausdrücklich
+eingeschaltet sind: Tagesbericht (`/api/cron/daily-report`, 20 Uhr) über
+`admin_settings.daily_report_config = { enabled }`, Wochenbericht über
+`weekly_report_config.enabled`. Fehlt der Wert oder ist er nicht `true`, wird
+nichts verschickt. Beide Schalter stehen in der Karte „Automatische Berichte"
+unter `/admin/einstellungen`. Crontab-Einträge können bleiben. Der Button
+„Test-Bericht jetzt senden" funktioniert unabhängig vom Schalter.
+
 ### Wochenbericht (Stand 2026-04-20)
 Automatische E-Mail mit **PDF-Anhang** jeden Sonntag 18:30 Uhr Server-Zeit. Sammelt Kennzahlen der letzten 7 Tage + Vergleich zur Vorwoche.
 
