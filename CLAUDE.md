@@ -5636,6 +5636,21 @@ Eintippen. DATEV-Export ist fuer den Steuerberater/DATEV, NICHT fuer WISO.
   Hinweistext. Client laedt den Endpoint als Blob-Download `wiso-euer-<from>-<to>.csv`.
 - **Keine Migration, kein Schema-Change.** Reine Report-/Export-Ergaenzung.
 
+### Abgleich-CSV: alle Einnahmen + Ausgaben (Stand 2026-12-30)
+Button **„Alle Einnahmen & Ausgaben (Abgleich)"** unter Buchhaltung → Berichte →
+EÜR. **Eine Zeile pro Buchung bzw. Rechnung** (nicht pro Posten wie der
+WISO-Export), zum Vergleichen mit einer anderen Liste (Konto, Steuerprogramm).
+- Enthält bewusst auch, was NICHT in der EÜR zählt (unbezahlte/stornierte
+  Buchungen, nicht festgeschriebene Belege, Anlagegüter) mit Grund in der Spalte
+  „Hinweis"; dort auch „Duplikat-Verdacht" + „Keine Datei angehängt".
+- „In EÜR gezählt" kommt aus `computeEuerData()` → Summe = EÜR-Ansicht.
+  „Belegbetrag" ist der volle Rechnungsbetrag, bei AfA 0 (keine Zahlung).
+- Endpoint `GET /api/admin/buchhaltung/reports/abgleich-export?from=&to=`, Logik
+  pure in `lib/buchhaltung/abgleich-liste.ts` (+ Tests). Fällt eine Quelle aus →
+  500 statt unvollständiger Liste.
+- NICHT enthalten: alter Einkauf (`purchases`), soweit nicht als Ausgabe
+  verbucht. Datum = Buchungs-/Belegdatum, nicht Zahlungstag. Keine Migration.
+
 **Backwards-Compat-Routing:** `legacyTabRedirect()` in `page.tsx` mappt alte Bookmark-URLs (`?tab=rechnungen|offene-posten|gutschriften|datev`) automatisch auf neue Sub-Tabs via `router.replace`. Cockpit-Inbox-Aktionen routen ebenfalls ueber Legacy-Mapping.
 
 #### Cockpit-Inbox (Etappe 1)

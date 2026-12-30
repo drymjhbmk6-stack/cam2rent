@@ -21,7 +21,7 @@ import { computeBookingRevenue, buildInvoicePaidMap } from '@/lib/buchhaltung/bo
  * `beleg_positionen` bisher ohne Limit ab — ab der 1001. Position waeren
  * aeltere Ausgaben still aus der EÜR verschwunden.
  */
-async function fetchAllRows(
+export async function fetchAllRows(
   page: (offset: number, limit: number) => PromiseLike<{ data: unknown[] | null; error: { message: string } | null }>,
 ): Promise<{ rows: unknown[]; error: string | null }> {
   const PAGE = 1000;

@@ -5,6 +5,7 @@ import { formatCurrency, fmtDateShort } from '@/lib/format-utils';
 import { getTaxModeLabel } from '@/lib/accounting/tax';
 import DateRangePicker, { type DateRange } from './shared/DateRangePicker';
 import ExportButton from './shared/ExportButton';
+import { useToast } from '@/components/admin/ui/FeedbackProvider';
 
 interface ExpenseItem {
   id: string;
@@ -91,6 +92,7 @@ function EuerReport() {
   const [data, setData] = useState<EuerData | null>(null);
   const [loading, setLoading] = useState(true);
   const [range, setRange] = useState<DateRange>({ from: '', to: '' });
+  const { error: toastError } = useToast();
 
   const fetchData = useCallback(async (r: DateRange) => {
     if (!r.from || !r.to) return;
@@ -123,6 +125,23 @@ function EuerReport() {
     document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
   }
 
+  async function handleAbgleichExport() {
+    if (!range.from || !range.to) return;
+    try {
+      const res = await fetch(`/api/admin/buchhaltung/reports/abgleich-export?from=${range.from}&to=${range.to}`);
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        toastError(body?.error ?? 'Export fehlgeschlagen.');
+        return;
+      }
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a'); a.href = url; a.download = `cam2rent-einnahmen-ausgaben-${range.from}-${range.to}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    } catch {
+      toastError('Export fehlgeschlagen. Bitte Verbindung prüfen.');
+    }
+  }
+
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, marginBottom: 12, flexWrap: 'wrap' }}>
@@ -130,10 +149,11 @@ function EuerReport() {
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <ExportButton label="Als CSV exportieren" onClick={handleExport} variant="primary" disabled={!data} />
           <ExportButton label="WISO-CSV (buchungsgenau)" onClick={handleWisoExport} disabled={!data} />
+          <ExportButton label="Alle Einnahmen & Ausgaben (Abgleich)" onClick={handleAbgleichExport} disabled={!range.from || !range.to} />
         </div>
       </div>
       <p style={{ fontSize: 12, color: '#64748b', margin: '0 0 24px', lineHeight: 1.5 }}>
-        {'„Als CSV exportieren“ = Übersicht (Summen). „WISO-CSV“ = buchungsgenaue Einzelzeilen für den Import in WISO Steuer:Sparbuch (EÜR → „Daten im-/exportieren“).'}
+        {'„Als CSV exportieren“ = Übersicht (Summen). „WISO-CSV“ = buchungsgenaue Einzelzeilen für den Import in WISO Steuer:Sparbuch (EÜR → „Daten im-/exportieren“). „Abgleich“ = eine Zeile pro Buchung und Rechnung, auch offene und nicht gezählte – zum Prüfen, ob alles erfasst ist.'}
       </p>
       {loading ? (
         <div style={{ background: '#111827', border: '1px solid #1e293b', borderRadius: 12, padding: 32, textAlign: 'center', color: '#64748b' }}>Lade EÜR-Daten...</div>
